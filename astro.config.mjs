@@ -9,7 +9,7 @@ import tailwindcss from '@tailwindcss/vite'
 // envoyé au navigateur que pour les îlots interactifs (client:*).
 export default defineConfig({
   site: 'https://portfolio-mickaelrandria.vercel.app',
-  integrations: [react(), mdx(), sitemap()],
+  integrations: [react(), mdx(), sitemap({ filter: (page) => !page.includes('/pour-') })],
   vite: {
     plugins: [tailwindcss()],
   },

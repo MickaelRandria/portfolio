@@ -1,3 +1,9 @@
 {
-  "framework": "astro"
+  "framework": "astro",
+  "headers": [
+    {
+      "source": "/pour-emmy-prestigerent",
+      "headers": [{ "key": "X-Robots-Tag", "value": "noindex, nofollow" }]
+    }
+  ]
 }

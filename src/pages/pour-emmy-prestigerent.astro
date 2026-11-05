@@ -1,0 +1,24 @@
+---
+// Page prospect privée : accessible par lien direct, hors navigation,
+// exclue du sitemap et non indexée (meta robots + en-tête X-Robots-Tag).
+import '@fontsource-variable/fraunces/opsz.css'
+import '@fontsource-variable/fraunces/opsz-italic.css'
+import '@fontsource-variable/inter/index.css'
+import '../styles/global.css'
+import PrestigeRentEmmy from '../components/prospects/PrestigeRentEmmy'
+---
+
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#0F1B2D" />
+    <meta name="robots" content="noindex, nofollow" />
+    <link rel="icon" href="/favicon.svg" />
+    <title>Pour Emmy · PrestigeRent · Mickael</title>
+  </head>
+  <body>
+    <PrestigeRentEmmy client:load />
+  </body>
+</html>
