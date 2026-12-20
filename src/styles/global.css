@@ -163,3 +163,77 @@
     scroll-behavior: auto;
   }
 }
+
+/* ------------------------------------------------------------------
+   Entrée en scène : navigation entre pages avec transition native. La
+   capture de la carte projet et l'écran du case study portent le même
+   view-transition-name : la carte s'ouvre et devient l'écrin.
+   ------------------------------------------------------------------ */
+@view-transition {
+  navigation: auto;
+}
+::view-transition-group(*) {
+  animation-duration: 0.7s;
+  animation-timing-function: cubic-bezier(0.7, 0, 0.2, 1);
+}
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 0.45s;
+}
+@media (prefers-reduced-motion: reduce) {
+  @view-transition {
+    navigation: none;
+  }
+}
+
+/* Écrin 3D des case studies (Ecrin.tsx). */
+.ecrin-rig,
+.ecrin-rig * {
+  transform-style: preserve-3d;
+}
+.ecrin-anim {
+  transition:
+    transform 1.1s cubic-bezier(0.2, 0.8, 0.2, 1),
+    opacity 0.7s ease;
+}
+.ecrin-glide {
+  transition:
+    transform 1s cubic-bezier(0.65, 0, 0.35, 1),
+    left 0.9s cubic-bezier(0.65, 0, 0.35, 1),
+    top 0.9s cubic-bezier(0.65, 0, 0.35, 1),
+    opacity 0.5s ease;
+}
+@keyframes ecrin-ping {
+  from { transform: scale(0.4); opacity: 0.9; }
+  to { transform: scale(1.8); opacity: 0; }
+}
+@keyframes ecrin-rise {
+  from { transform: translateY(8px); opacity: 0; }
+  to { transform: none; opacity: 1; }
+}
+.ecrin-ping {
+  animation: ecrin-ping 1.4s ease-out infinite;
+}
+.ecrin-rise {
+  animation: ecrin-rise 0.5s ease-out;
+}
+.ecrin-snap {
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+.ecrin-snap::-webkit-scrollbar {
+  display: none;
+}
+.ecrin-snap > * {
+  scroll-snap-align: start;
+}
+@media (prefers-reduced-motion: reduce) {
+  .ecrin-anim,
+  .ecrin-glide {
+    transition: none;
+  }
+  .ecrin-ping,
+  .ecrin-rise {
+    animation: none;
+  }
+}

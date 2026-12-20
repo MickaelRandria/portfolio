@@ -1,9 +1,10 @@
 ---
 import { render, type CollectionEntry } from 'astro:content'
 import Base from '../layouts/Base.astro'
-import LazyVideo from './LazyVideo'
-import MediaPlaceholder from './MediaPlaceholder'
+import ProjectVisual from './ProjectVisual.astro'
 import ProjectDemo from './ProjectDemo.astro'
+import Ecrin from './Ecrin'
+import { ECRINS } from '../data/ecrin'
 
 interface Props {
   project: CollectionEntry<'projects'>
@@ -38,6 +39,9 @@ const LENS = {
   },
 } as const
 const lens = LENS[p.lens]
+const ecrin = ECRINS[project.id]
+// Même nom que le visuel de la carte : la capture s'agrandit jusqu'ici.
+const vt = `projet-${project.id}`
 
 const jsonLd = [
   {
@@ -67,21 +71,22 @@ const jsonLd = [
         <p class="mt-6 max-w-2xl text-lg leading-[1.6] text-sand/75">{p.value}</p>
       </header>
 
-      <!-- 2. Visuel pleine largeur -->
-      <div class="crop mt-14">
-        {
-          p.video ? (
-            <LazyVideo
-              client:visible
-              src={p.video}
-              label={`Aperçu vidéo du projet ${p.title}`}
-              className="block aspect-[16/10] w-full rounded-sm object-cover"
-            />
-          ) : (
-            <MediaPlaceholder title={p.title} className="aspect-[16/10] rounded-sm" />
-          )
-        }
-      </div>
+      <!-- 2. Visuel : l'écrin 3D et sa démo pilotée quand le projet en a une, sinon la capture -->
+      {
+        ecrin ? (
+          <section aria-label={`Le produit ${p.title}, à explorer`} class="mt-14">
+            <Ecrin client:load title={p.title} data={ecrin} vt={vt} />
+            {/* Échelle de la scène posée avant le premier rendu, pour que la transition arrive au bon endroit. */}
+            <script is:inline>
+              document.querySelectorAll('[data-ecrin-stage]').forEach((e) => e.style.setProperty('--s', String(e.clientWidth / 1060)))
+            </script>
+          </section>
+        ) : (
+          <div class="crop mt-14" style={`view-transition-name: ${vt}`}>
+            <ProjectVisual project={project} />
+          </div>
+        )
+      }
 
       <!-- 3. Contexte -->
       <section data-reveal class="mt-24 grid gap-6 lg:grid-cols-12">
@@ -188,8 +193,20 @@ const jsonLd = [
       </section>
 
       <!-- 7. CTA : site live + projet suivant -->
-      <nav aria-label="Suite" class="mt-24 grid gap-6 border-t border-gold/20 pt-12 sm:grid-cols-2">
+      <nav id="liens" aria-label="Suite" class="mt-24 grid gap-6 border-t border-gold/20 pt-12 sm:grid-cols-2">
         <div class="flex flex-wrap gap-3">
+          {
+            p.links?.map((l) => (
+              <a
+                href={l.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex min-h-12 items-center rounded-sm bg-sand px-7 font-medium text-ink"
+              >
+                {l.label} ↗
+              </a>
+            ))
+          }
           {
             p.liveUrl && (
               <a

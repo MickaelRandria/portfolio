@@ -1,0 +1,56 @@
+---
+title: YGO Referee
+section: realisations
+category: lab
+order: 3
+typology: Vision par ordinateur
+client: Projet personnel
+year: '2026'
+status: Scan photo en local ; la version en ligne fonctionne sans scan
+value: Une app pour arbitrer les duels de cartes physiques. On photographie une carte, elle est reconnue sur l'ordinateur, sans service cloud.
+metric: OCR 100 % local, aucune clé API, toute suggestion sous 70 % de confiance demande une confirmation.
+context: >-
+  En duel physique, vérifier le texte exact d'une carte coupe la partie. Je voulais un scan gratuit, sans
+  cloud, qui reconnaisse des noms imprimés en français sur des fonds illustrés.
+result: >-
+  Le scanner tourne sur l'ordinateur, l'interface est une app installable. La reconnaissance combine une
+  collection personnelle vérifiée et une base de cartes publique en français, avec un repli pour les cartes
+  trop récentes pour être traduites.
+stack: [React, TypeScript, Vite, Tailwind CSS, Python, Flask, OpenCV, PaddleOCR, RapidFuzz]
+liveUrl: https://ygo-plum.vercel.app/
+githubUrl: https://github.com/MickaelRandria/YGO
+image: /captures/ygo-referee.webp
+lens: produit
+specs:
+  - { label: OCR, value: 'PaddleOCR PP-OCRv5, adapté aux noms sur fonds colorés ou illustrés' }
+  - { label: Rapprochement, value: 'Correspondance floue RapidFuzz sur deux référentiels de noms' }
+  - { label: Référentiel, value: 'Collection personnelle prioritaire, base publique en français en filet de sécurité' }
+  - { label: Seuil, value: 'Sous 70 %, la suggestion est séparée et ne s’ajoute jamais sans confirmation' }
+  - { label: Repli, value: 'Recherche manuelle toujours disponible' }
+  - { label: Déploiement, value: 'Interface statique en ligne, scanner Python en local' }
+deepDive:
+  - title: Une incertitude visible
+    body: >-
+      Une reconnaissance peu sûre n'est jamais ajoutée en silence. Elle est présentée à part, et l'utilisateur
+      confirme ou cherche à la main.
+  - title: Deux sources, une priorité
+    body: >-
+      L'orthographe de la collection personnelle, vérifiée sur les cartes physiques, passe avant la base
+      publique, qui couvre le reste. Le rapprochement profite du meilleur des deux.
+  - title: Choisir un OCR plus lourd
+    body: >-
+      PaddleOCR demande plus de mémoire qu'un OCR léger, mais lit mieux les noms sur fonds illustrés. C'est
+      pour cette raison que le scanner tourne en local plutôt que sur un hébergement gratuit.
+---
+
+### Photographier, reconnaître
+
+La carte est photographiée depuis le téléphone, lue par l'OCR, puis rapprochée de son nom exact.
+
+### Toujours une issue
+
+Si la photo est mauvaise, la recherche manuelle reste disponible. Le duel n'est jamais bloqué.
+
+### En français
+
+Noms, recherches et textes de cartes en français, avec un repli automatique pour les cartes trop récentes.

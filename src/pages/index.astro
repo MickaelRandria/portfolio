@@ -9,11 +9,17 @@ import Method from '../components/home/Method.astro'
 import Testimonials from '../components/home/Testimonials.astro'
 import About from '../components/home/About.astro'
 import AuditFaq from '../components/home/AuditFaq.astro'
-import { getSection } from '../lib/projects'
+import { CATEGORIES, getCategory } from '../lib/projects'
 
-const realisations = await getSection('realisations')
-// L'agentique IA ouvre la home : le projet vedette en grand, les deux autres côte à côte.
-const [featured, ...agents] = await getSection('agentique')
+// L'agentique IA ouvre la home : le projet vedette en grand, les deux suivants côte à côte.
+// Les autres agents restent sur /agentique-ia.
+const [featured, ...others] = await getCategory('agentique')
+const agents = others.slice(0, 2)
+
+// Les Réalisations, rangées par famille selon ce que le visiteur vient chercher.
+const families = await Promise.all(
+  CATEGORIES.filter((c) => c.id !== 'agentique').map(async (c) => ({ ...c, projects: await getCategory(c.id) })),
+)
 ---
 
 <Base
@@ -60,17 +66,31 @@ const [featured, ...agents] = await getSection('agentique')
         <div class="lg:col-span-7">
           <p class="annot text-water">05 · Réalisations</p>
           <h2 class="font-fraunces mt-5 font-bold leading-[1.02] tracking-tight" style="font-size: clamp(2.25rem, 5.5vw, 4.75rem)">
-            Des sites, <span class="italic">un chiffre chacun</span>.
+            Des projets, <span class="italic">un chiffre chacun</span>.
           </h2>
         </div>
         <p class="text-lg leading-[1.6] text-ink/75 lg:col-span-4 lg:col-start-9 lg:self-end">
-          Conformité et SEO local, feature produit, catalogue connecté : chaque projet est
+          Sites, outils métier, pilotage data et produits personnels : chaque projet est
           présenté avec ce qu'il a réellement livré.
         </p>
       </div>
-      <div class="mt-12">
-        {realisations.map((project, i) => <ProjectCard project={project} tone="light" index={i + 1} />)}
-      </div>
+      {
+        families
+          .filter((f) => f.projects.length > 0)
+          .map((f) => (
+            <div class="mt-16 lg:mt-20">
+              <div data-reveal class="flex flex-wrap items-baseline justify-between gap-x-8 gap-y-2">
+                <h3 class="font-fraunces text-3xl font-bold leading-[1.1] lg:text-4xl">{f.label}</h3>
+                <p class="max-w-md leading-[1.6] text-ink/70">{f.intro}</p>
+              </div>
+              <div class="mt-8 grid grid-cols-1 gap-x-10 gap-y-4 md:grid-cols-2">
+                {f.projects.map((project, i) => (
+                  <ProjectCard project={project} tone="light" layout="stacked" index={i + 1} headingLevel={4} />
+                ))}
+              </div>
+            </div>
+          ))
+      }
     </div>
   </section>
 

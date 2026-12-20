@@ -1,0 +1,53 @@
+---
+title: Compagnon Routine Data
+section: realisations
+category: data
+order: 2
+typology: Outil interne de reporting
+client: Confidentiel
+year: '2026'
+value: Un guide pas à pas pour la routine de reporting hebdomadaire, qui indique quelle source ouvrir, quel chiffre reporter et dans quelle colonne.
+metric: 5 sources réunies, 6 relevés guidés, progression gardée sur le poste et remise à zéro chaque jour.
+context: >-
+  Le reporting hebdomadaire d'une équipe e-commerce passait par plusieurs rapports BI, un espace documentaire
+  et des portails métier. La routine reposait sur la mémoire de la personne qui la faisait.
+result: >-
+  Chaque relevé a sa source, sa colonne cible et ses étapes. La routine peut être reprise par quelqu'un
+  d'autre sans formation, et la progression reste visible tant que la journée n'est pas terminée.
+stack: [HTML, React, Tailwind CSS, localStorage]
+lens: data-web
+specs:
+  - { label: Sources, value: '5 : deux rapports BI, un espace SharePoint, deux portails métier' }
+  - { label: Relevés, value: '6 étapes numérotées, chacune avec sa colonne cible dans le fichier de suivi' }
+  - { label: Progression, value: 'Sauvegardée dans le navigateur, remise à zéro chaque jour' }
+  - { label: Maintenance, value: 'Responsable, canal de contact et date de mise à jour affichés dans l’outil' }
+  - { label: Déploiement, value: 'Un seul fichier HTML, sans build ni serveur' }
+  - { label: Accessibilité, value: 'Focus clavier visible, animations coupées si l’utilisateur le demande' }
+deepDive:
+  - title: Documenter là où on travaille
+    body: >-
+      Plutôt qu'une procédure dans un document à part, chaque étape est cochée au moment où elle est faite,
+      avec un lien direct vers la bonne source. La documentation et l'exécution deviennent le même geste.
+  - title: Fiabiliser la saisie
+    body: >-
+      Chaque relevé indique la valeur exacte à reporter et la colonne où la reporter. Les erreurs de report
+      viennent rarement du calcul, presque toujours d'un mauvais onglet ou d'une mauvaise période.
+  - title: Un outil qui se transmet
+    body: >-
+      Le responsable et la date de dernière mise à jour sont visibles dans l'outil. Quand une source change,
+      on sait qui prévenir et depuis quand la procédure est à jour.
+---
+
+### Une source, un relevé
+
+Les relevés sont regroupés par source, avec un lien direct vers le bon rapport et l'onglet à ouvrir.
+
+### La routine cochée
+
+Chaque étape se coche au fil de la routine. La progression reste en place si l'on ferme l'onglet, puis
+repart de zéro le lendemain.
+
+### Rien à installer
+
+Un seul fichier, ouvert dans le navigateur. L'outil tourne sur un poste d'entreprise sans demande
+d'installation.

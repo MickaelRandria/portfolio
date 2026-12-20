@@ -1,0 +1,62 @@
+---
+title: Ena's Kitchen
+section: realisations
+category: outils
+order: 1
+typology: PWA de commande
+client: Ena's Kitchen · traiteur à Bordeaux
+year: '2026'
+value: Une app de commande pour un traiteur bordelais, avec la carte de pièces cocktail, une campagne de Noël et un espace privé pour gérer les demandes.
+metric: Campagne de Noël sur un stock de 15 bûches, compteur mis à jour dès qu'une demande est acceptée, prix toujours recalculés côté serveur.
+context: >-
+  Ena's Kitchen vend des pièces cocktail et des créations de saison. Il fallait présenter la carte, recevoir
+  des demandes complètes et laisser la traiteure décider de ce qu'elle accepte, sans paiement en ligne ni
+  stock à tenir à la main.
+result: >-
+  La carte traiteur et la campagne de Noël vivent dans la même app installable. Chaque demande arrive dans un
+  espace privé, les demandes à confirmer en premier, et le site affiche le nombre de bûches restantes dès
+  qu'une commande est acceptée.
+stack: [React 19, TypeScript, Vite, Tailwind CSS 4, Three.js, Vercel Functions, Vercel Blob, Vercel Web Analytics]
+liveUrl: https://ek-traiteur.vercel.app/
+githubUrl: https://github.com/MickaelRandria/EK-Traiteur
+image: /captures/ena-s-kitchen.webp
+lens: produit
+specs:
+  - { label: Catalogue, value: 'Pièces cocktail avec recettes et allergènes, filtres de régime affichés seulement s’ils ont un produit' }
+  - { label: Règles de commande, value: 'Minimum de 20 pièces et délai minimum avant l’événement, réglables en un endroit' }
+  - { label: Campagne Noël, value: '3 bûches, 15 en stock, livraison offerte dès 3 bûches, clôture automatique à la date prévue' }
+  - { label: Espace traiteur, value: 'Accès par code privé, seule son empreinte SHA-256 est stockée' }
+  - { label: Anti-abus, value: '3 demandes par numéro en 10 min, adresse IP jamais conservée en clair' }
+  - { label: Mesure, value: 'Sans cookie : pages vues, compteur d’étapes clés et canaux /qr, /insta, /wa' }
+deepDive:
+  - title: Le serveur ne croit pas le navigateur
+    body: >-
+      Le navigateur n'envoie que des quantités. Le serveur vérifie les informations et recalcule le total, et
+      un total déjà enregistré n'est jamais recalculé après un changement de prix. Les numéros sont normalisés
+      sous une seule forme, ce qui permet de reconnaître un même client.
+  - title: Le stock suit la décision humaine
+    body: >-
+      Rien n'est bloqué automatiquement à 15 bûches. Seules les demandes acceptées par la traiteure font
+      baisser le compteur public ; au-delà, le formulaire reste ouvert et indique que la demande est sous
+      réserve d'acceptation.
+  - title: Mesurer sans cookie
+    body: >-
+      Le flyer, Instagram et WhatsApp ont chacun leur adresse d'entrée, comptée séparément. Chaque étape du
+      parcours est suivie comme une page vue, sans identifiant ni donnée personnelle, et le nombre réel de
+      demandes reste celui de l'espace traiteur.
+---
+
+### La carte, prête à commander
+
+Le catalogue présente chaque création avec sa recette, ses allergènes et son prix. Le panier et les favoris
+restent sur l'appareil, et l'app s'installe comme une application.
+
+### Une campagne de Noël dans l'app
+
+Pendant l'ouverture des commandes, l'accueil bascule sur les bûches, puis revient seul à la carte traiteur à
+la clôture. La page de Noël, avec son module 3D, est chargée à part.
+
+### Un espace pour décider
+
+La traiteure voit les nouvelles demandes, les filtre entre Noël et traiteur, les confirme ou les supprime.
+Les autres demandes d'un même numéro sont signalées.

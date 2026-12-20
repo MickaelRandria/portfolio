@@ -15,8 +15,15 @@ const projects = defineCollection({
   loader: glob({ pattern: '**/*.mdx', base: './src/content/projects' }),
   schema: z.object({
     title: z.string(),
+    /** Route du case study : /realisations/… ou /agentique-ia/…. */
     section: z.enum(['realisations', 'agentique']),
-    /** Ordre d'affichage dans sa section. */
+    /**
+     * Famille affichée, selon ce que le visiteur vient chercher :
+     * sites & vitrines, outils métier, data & pilotage, agentique IA, lab produit.
+     * `agentique` va avec `section: agentique`, les autres avec `realisations`.
+     */
+    category: z.enum(['sites', 'outils', 'data', 'agentique', 'lab']),
+    /** Ordre d'affichage dans sa famille. */
     order: z.number().int(),
     /** Typologie affichée en micro-label mono (ex. « Conformité RGPD & SEO local »). */
     typology: z.string(),
@@ -34,6 +41,10 @@ const projects = defineCollection({
     /** Niveau de maturité, affiché honnêtement (agent réel, simulé, prototype). */
     status: z.string().optional(),
     video: z.string().optional(),
+    /** Capture fixe (chemin dans public/), utilisée quand il n'y a pas de vidéo. */
+    image: z.string().optional(),
+    /** Liens supplémentaires, pour un projet qui regroupe plusieurs apps. */
+    links: z.array(z.object({ label: z.string(), url: z.url() })).optional(),
     /** Étapes d'un agent, affichées en frise (projets agentiques). */
     pipeline: z.array(z.object({ label: z.string(), detail: z.string() })).optional(),
     /**
