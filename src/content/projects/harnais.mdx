@@ -1,0 +1,59 @@
+---
+title: Harnais
+section: agentique
+category: agentique
+order: 4
+typology: Coach d'entretien IA
+client: Projet personnel
+year: '2026'
+status: Agent réel avec Gemini, repli local par règles sans clé
+value: Un simulateur d'entretien de Digital Analytics Consultant, où trois managers simulés interrogent, notent chaque réponse et proposent une réponse modèle.
+metric: 3 rounds de 30 minutes, 3 managers simulés, 19 cas de méthode, utilisable sans clé API.
+context: >-
+  Préparer un entretien de consultant analytics demande de s'entraîner à l'oral, sous la contrainte du temps,
+  face à des profils différents : technique, CRO, conseil. Des fiches de révision ne recréent pas cette
+  pression.
+result: >-
+  Une app installable qui pose les questions, chronomètre, mesure le débit à l'oral et note chaque réponse.
+  Sous 4, Gemini rédige une réponse modèle sans chiffre inventé ; sans clé, une évaluation par règles prend
+  le relais et le dit.
+stack: [HTML, JavaScript, Gemini API, Web Speech API, PWA, ntfy.sh]
+liveUrl: https://harnais-one.vercel.app/
+githubUrl: https://github.com/MickaelRandria/harnais
+image: /captures/harnais.webp
+lens: agentique
+specs:
+  - { label: Rôles, value: '3 managers simulés : technique, CRO et analyse, conseil' }
+  - { label: Modèle, value: 'Meilleur Gemini Flash autorisé par la clé, modèle suivant si l’un répond 404' }
+  - { label: Quota, value: '1 requête par réponse, au moins 6 s d’écart, passage en local sur erreur 429' }
+  - { label: Repli, value: 'Banque de questions et évaluation par règles, signalée comme telle' }
+  - { label: Voix, value: 'Reconnaissance vocale, débit en mots par minute mesuré à l’oral' }
+  - { label: Données, value: 'Restent dans le navigateur, clé jamais dans le code ni exportée' }
+deepDive:
+  - title: Le repli fait partie du produit
+    body: >-
+      Sans clé ou quand le quota est atteint, l'app continue : questions de la banque et évaluation par
+      règles. L'utilisateur voit toujours quelle évaluation il reçoit, celle du modèle ou celle des règles.
+  - title: Le quota comme contrainte de conception
+    body: >-
+      Une seule requête par réponse, espacée d'au moins six secondes, et un compteur du jour visible dans les
+      réglages. L'agent tient dans le plan gratuit sans couper l'entraînement.
+  - title: Pas de chiffre inventé
+    body: >-
+      La réponse modèle est rédigée sans chiffre inventé, et les fiches projets envoyées au modèle peuvent
+      être désactivées. Ce qui part vers le modèle est explicite.
+---
+
+### Trois managers, trois angles
+
+Chaque round met en face un profil différent, avec ses questions et ses attentes. Les phases sont pilotées
+par un vrai chronomètre.
+
+### Une note et une réponse modèle
+
+Chaque réponse est notée. Sous 4, l'agent propose une réponse modèle pour voir ce qu'il fallait dire.
+
+### Le téléphone comme télécommande
+
+Le module « Quel cas ? » relie le téléphone, qui sert à la saisie, et l'ordinateur, qui affiche, pour
+s'entraîner en conditions réelles.

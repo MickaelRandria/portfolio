@@ -1,0 +1,60 @@
+---
+title: Food Truck Agency
+section: realisations
+category: data
+order: 1
+typology: Dashboard de décision marketing
+client: Food Truck Agency
+year: '2026'
+value: Un dashboard qui transforme les exports Google Ads, GA4, INSEE et météo en trois décisions marketing, chaque chiffre accompagné de sa source.
+metric: 3 décisions argumentées, 5 vues, 6 jeux de données sous contrat et un agent qualité qui bloque les conclusions non étayées.
+context: >-
+  Une agence de food trucks investit en Google Ads sans savoir combien lui coûte une vraie demande de devis.
+  Google Ads et GA4 ne comptent pas la même chose, et les exports n'ont ni période commune ni niveau de
+  confiance.
+result: >-
+  Le dashboard montre pourquoi les conversions Ads et les soumissions GA4 divergent, recommande une seule
+  action de conversion avant tout arbitrage de budget, et propose un test local mesurable avant de déployer
+  dans une nouvelle ville.
+stack: [React 18, Vite, JavaScript, Python, API INSEE, Données météo, GitHub Actions]
+liveUrl: https://fta-swart.vercel.app/
+githubUrl: https://github.com/MickaelRandria/FTA
+image: /captures/food-truck-agency.webp
+lens: data-web
+specs:
+  - { label: Sources, value: 'Google Ads, GA4, Search Console, INSEE par département, météo quotidienne et mensuelle par ville' }
+  - { label: Vues, value: 'Cockpit, Décisions, Pilotage, Concurrence, Fiabilité' }
+  - { label: Statut des sources, value: 'Chaque source affiche sa période, sa fraîcheur et son niveau de confiance' }
+  - { label: Donnée absente, value: 'Vaut null, jamais zéro : une absence de donnée n’est pas une absence d’activité' }
+  - { label: Agent qualité, value: 'Déterministe : prérequis de calcul, fraîcheur, inférences non supportées' }
+  - { label: Tracking, value: 'Audit du tunnel de contact : aucun événement métier mesuré entre les étapes' }
+deepDive:
+  - title: Deux chiffres qui ne mesurent pas la même chose
+    body: >-
+      Le coût par conversion affiché par Google Ads et le coût par soumission GA4 n'ont pas le même
+      dénominateur. Le dashboard l'explique avant de juger les campagnes : il faut d'abord une seule action
+      de conversion, comptée une fois, puis les micro-actions en secondaire.
+  - title: Ce que le chiffre ne prouve pas
+    body: >-
+      Chaque indicateur est présenté avec ce qu'il prouve et ce qu'il ne prouve pas. Une hypothèse, comme un
+      double comptage, reste une hypothèse à auditer. Une observation n'est jamais présentée comme une cause
+      ou comme une prévision.
+  - title: Un agent qui dit non
+    body: >-
+      Avant qu'une recommandation s'affiche, un agent de contrôle vérifie que ses données existent, qu'elles
+      sont fraîches et qu'elles la justifient. Il n'appelle aucun modèle et ne modifie rien.
+---
+
+### Trois décisions, pas trente graphiques
+
+Mesure du paid, captation de la visibilité Google par l'offre entreprises, test d'une nouvelle ville : chaque
+décision a sa page, sa preuve et sa recommandation.
+
+### Des données enrichies
+
+Des scripts Python ajoutent le contexte INSEE par département et la météo par ville. Ce contexte sert à
+lire les données, jamais à expliquer une vente.
+
+### Une page Fiabilité
+
+Une vue dédiée montre l'état de chaque source : vérifiée, à synchroniser ou à qualifier.

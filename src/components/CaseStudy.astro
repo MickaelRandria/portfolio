@@ -1,8 +1,7 @@
 ---
 import { render, type CollectionEntry } from 'astro:content'
 import Base from '../layouts/Base.astro'
-import LazyVideo from './LazyVideo'
-import MediaPlaceholder from './MediaPlaceholder'
+import ProjectVisual from './ProjectVisual.astro'
 import ProjectDemo from './ProjectDemo.astro'
 
 interface Props {
@@ -69,18 +68,7 @@ const jsonLd = [
 
       <!-- 2. Visuel pleine largeur -->
       <div class="crop mt-14">
-        {
-          p.video ? (
-            <LazyVideo
-              client:visible
-              src={p.video}
-              label={`Aperçu vidéo du projet ${p.title}`}
-              className="block aspect-[16/10] w-full rounded-sm object-cover"
-            />
-          ) : (
-            <MediaPlaceholder title={p.title} className="aspect-[16/10] rounded-sm" />
-          )
-        }
+        <ProjectVisual project={project} />
       </div>
 
       <!-- 3. Contexte -->
@@ -188,8 +176,20 @@ const jsonLd = [
       </section>
 
       <!-- 7. CTA : site live + projet suivant -->
-      <nav aria-label="Suite" class="mt-24 grid gap-6 border-t border-gold/20 pt-12 sm:grid-cols-2">
+      <nav id="liens" aria-label="Suite" class="mt-24 grid gap-6 border-t border-gold/20 pt-12 sm:grid-cols-2">
         <div class="flex flex-wrap gap-3">
+          {
+            p.links?.map((l) => (
+              <a
+                href={l.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex min-h-12 items-center rounded-sm bg-sand px-7 font-medium text-ink"
+              >
+                {l.label} ↗
+              </a>
+            ))
+          }
           {
             p.liveUrl && (
               <a

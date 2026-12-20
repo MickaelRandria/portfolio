@@ -1,0 +1,28 @@
+---
+import type { CollectionEntry } from 'astro:content'
+import LazyVideo from './LazyVideo'
+import MediaPlaceholder from './MediaPlaceholder'
+
+/**
+ * Visuel d'un projet, au même ratio partout : vidéo si elle existe, sinon
+ * capture fixe, sinon emplacement réservé.
+ */
+interface Props {
+  project: CollectionEntry<'projects'>
+  tone?: 'light' | 'dark'
+}
+
+const { project, tone = 'dark' } = Astro.props
+const p = project.data
+const frame = 'block aspect-[16/10] w-full rounded-sm object-cover'
+---
+
+{
+  p.video ? (
+    <LazyVideo client:visible src={p.video} label={`Aperçu vidéo du projet ${p.title}`} className={frame} />
+  ) : p.image ? (
+    <img src={p.image} alt={`Capture du projet ${p.title}`} loading="lazy" decoding="async" width="1600" height="1000" class={`${frame} object-top`} />
+  ) : (
+    <MediaPlaceholder title={p.title} tone={tone} className="aspect-[16/10] rounded-sm" />
+  )
+}

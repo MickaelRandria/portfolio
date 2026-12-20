@@ -1,0 +1,57 @@
+---
+title: The Bitter
+section: realisations
+category: lab
+order: 1
+typology: Produit grand public
+client: Projet personnel
+year: '2026'
+value: Un carnet de films, avec des notes critère par critère, des avis dictés en sortant de la salle et des verdicts comparés entre amis.
+metric: En production sur son propre domaine, 12 comptes réels, publié aussi en app Android.
+context: >-
+  Les applis de films notent sur cinq étoiles et s'arrêtent là. Je voulais noter l'histoire, l'image, le jeu
+  et le son séparément, garder un avis à chaud, comparer avec mes amis et savoir si ma carte illimitée était
+  rentable.
+result: >-
+  Une app installable, aussi publiée sur Android. Sans compte, les données restent sur l'appareil ; avec un
+  compte, Supabase les sauvegarde et porte le social. Les appels IA passent par un relais serveur : aucune
+  clé dans le navigateur.
+stack: [React 19, TypeScript, Vite, Tailwind CSS, Supabase, Edge Functions, Mistral AI, MapLibre, PostHog, Android TWA]
+liveUrl: https://thebitter.watch/
+githubUrl: https://github.com/MickaelRandria/The-Bitter
+image: /captures/the-bitter.webp
+lens: produit
+specs:
+  - { label: Notation, value: '4 critères (histoire, image, jeu, son), notes au dixième' }
+  - { label: Avis, value: 'Dictés à la voix en sortant de la salle' }
+  - { label: Social, value: 'Espaces partagés pour comparer ses verdicts et voter entre amis' }
+  - { label: Séances, value: 'Planifiées avec rappels' }
+  - { label: Abonnement, value: 'Calcul de rentabilité des cartes ciné illimitées' }
+  - { label: Import, value: 'Historique Letterboxd importé depuis un export CSV' }
+deepDive:
+  - title: Local d'abord
+    body: >-
+      Un profil sans compte fonctionne entièrement sur l'appareil. Le compte ajoute la sauvegarde et le
+      social, il n'est pas une condition pour commencer.
+  - title: Aucune clé dans le navigateur
+    body: >-
+      Toute clé placée dans une app web finit en clair dans le JavaScript livré. La clé du modèle vit dans
+      les secrets d'une fonction serveur, que l'app appelle à sa place.
+  - title: Des utilisateurs réels
+    body: >-
+      L'app a de vrais comptes, avec de vraies données. Chaque migration se fait sans rien casser : on ne
+      supprime aucune fonctionnalité existante et on ne touche pas aux données des utilisateurs.
+---
+
+### Noter ce qui compte
+
+Quatre critères séparés plutôt qu'une note unique : on voit ce qu'on a aimé dans un film, pas seulement
+combien.
+
+### L'avis à chaud
+
+À la sortie de la salle, l'avis se dicte. Il est gardé tel quel, avant que le souvenir ne se lisse.
+
+### Entre amis
+
+Des espaces partagés pour comparer les verdicts, voter pour la prochaine séance et la planifier.

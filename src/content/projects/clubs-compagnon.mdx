@@ -1,0 +1,58 @@
+---
+title: FoodBall Club
+section: realisations
+category: outils
+order: 2
+typology: App d'équipe
+client: Club EA FC Pro Clubs
+year: '2026'
+value: L'app d'un club de joueurs en ligne, avec les stats de chaque joueur, des fiches de match annotées, les playoffs et un vote du nom du club relié à Discord.
+metric: 15 écrans, connexion Discord, 10 fonctions serverless tenues sous la limite de 12 du plan gratuit.
+context: >-
+  Un club Pro Clubs suivait ses matchs entre l'interface du jeu et des messages Discord. Les stats se
+  perdaient, les débriefs aussi, et les décisions collectives comme le nom du club se réglaient dans des
+  fils de discussion.
+result: >-
+  Le club a son propre espace, installable sur téléphone. Les stats remontent du jeu, chacun ajoute ses notes
+  de match, et les votes se tiennent dans l'app avec un compte Discord par membre.
+stack: [React 19, TypeScript, Vite, React Router 7, TanStack Query, Neon Postgres, Drizzle ORM, Zod, Vercel Functions, Discord OAuth2, Mistral AI]
+liveUrl: https://clubs-compagnon.vercel.app/
+githubUrl: https://github.com/MickaelRandria/Clubs-Compagnon
+image: /captures/clubs-compagnon.webp
+lens: produit
+specs:
+  - { label: Données, value: 'Stats Pro Clubs remontées du jeu, notes de match saisies par les joueurs' }
+  - { label: Compte, value: 'Connexion Discord (scope identify), session signée de 30 jours' }
+  - { label: Droits, value: 'Administrateurs définis côté serveur, l’API refuse les autres en 403' }
+  - { label: Vote, value: 'Une voix par compte Discord, clôture tranchée par une fonction PostgreSQL verrouillée' }
+  - { label: Hors connexion, value: 'Interface disponible hors ligne, aucune réponse d’API gardée en cache' }
+  - { label: Tests, value: 'Base PGlite isolée et parcours navigateur, sans toucher la base du club' }
+deepDive:
+  - title: Un vote qui ne se conteste pas
+    body: >-
+      Proposer, voter et clore passent par une seule fonction PostgreSQL verrouillée : un vote arrive avant la
+      clôture et compte, ou après et il est refusé. Changer de pseudo ou se reconnecter ne permet pas de
+      revoter.
+  - title: Les droits viennent du serveur
+    body: >-
+      Aucun pseudo ni rôle envoyé par le navigateur ne donne de droits. Les boutons d'administration sont
+      masqués aux autres membres et l'API refuse leurs commandes, même en accès direct.
+  - title: Tenir dans le plan gratuit
+    body: >-
+      Les routes de connexion partagent une seule fonction, pour rester à 10 fonctions sur les 12 permises. Le
+      build vérifie ce budget avant de compiler, pour qu'un dépassement se voie dès le développement.
+---
+
+### Le club en un coup d'œil
+
+Tableau de bord, effectif filtrable par poste, historique des matchs et stats : tout ce que le jeu ne montre
+pas d'un seul tenant.
+
+### Des matchs qui se racontent
+
+Chaque fiche de match accueille les notes des joueurs, l'homme du match et un lien vidéo. Le débrief reste
+attaché au match.
+
+### Des décisions prises ensemble
+
+Le nom du club pour la saison suivante se choisit dans l'app, en trois temps : propositions, vote, verdict.
