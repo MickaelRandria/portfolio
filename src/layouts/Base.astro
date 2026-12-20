@@ -104,6 +104,30 @@ const graph = {
     <!-- Marque la présence de JS avant le premier rendu : sans JS, les blocs
          [data-reveal] restent visibles (jamais de zone morte). -->
     <script is:inline>document.documentElement.classList.add('js')</script>
+    <!-- Entrée en scène : seule la carte du projet ouvert porte le nom de
+         transition, pour qu'elle s'agrandisse jusqu'au case study (et y
+         revienne au retour) sans entraîner les autres cartes. -->
+    <script is:inline>
+      ;(() => {
+        const card = (url) => {
+          if (!url) return null
+          const path = new URL(url, location.href).pathname.replace(/\/$/, '')
+          return [...document.querySelectorAll('a[data-vt]')].find(
+            (a) => new URL(a.href).pathname.replace(/\/$/, '') === path,
+          )
+        }
+        const name = (a) => a && (a.style.viewTransitionName = a.dataset.vt)
+        addEventListener('pageswap', (e) => {
+          if (e.viewTransition) name(card(e.activation?.entry?.url))
+        })
+        addEventListener('pagereveal', (e) => {
+          if (!e.viewTransition) return
+          const a = card(navigation.activation?.from?.url)
+          name(a)
+          e.viewTransition.finished.finally(() => a && (a.style.viewTransitionName = ''))
+        })
+      })()
+    </script>
   </head>
   <body>
     <a

@@ -35,7 +35,7 @@ const accent = tone === 'light' ? 'text-water' : 'text-gold'
   data-reveal
   class={`grid grid-cols-1 gap-8 border-t ${rule} ${wide ? 'py-10 lg:grid-cols-12 lg:gap-12 lg:py-12' : 'pt-8'}`}
 >
-  <a href={caseUrl} tabindex="-1" aria-hidden="true" class={`crop block ${accent} ${wide ? 'lg:col-span-7' : ''}`}>
+  <a href={caseUrl} tabindex="-1" aria-hidden="true" class={`crop block ${accent} ${wide ? 'lg:col-span-7' : ''}`} data-vt={`projet-${project.id}`}>
     <ProjectVisual project={project} tone={tone} />
   </a>
 
